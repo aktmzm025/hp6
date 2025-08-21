@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 플레이 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+            <nav class="nav-left">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+            </nav>
+            <a href="index.html"><img src="logo.png" alt="River Dice" class="logo"></a>
+            <nav class="nav-right">
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="game-play-container">
+            <h1>게임 플레이</h1>
+            <p class="game-description">River Dice 게임을 즐겨보세요!</p>
+            
+            <div class="game-board">
+                <div class="game-area">
+                    <div class="dice-container">
+                        <div class="dice" id="dice1">⚀</div>
+                        <div class="dice" id="dice2">⚀</div>
+                    </div>
+                    <button class="roll-btn" id="rollBtn">주사위 굴리기</button>
+                    <div class="game-result" id="gameResult">결과가 여기에 표시됩니다</div>
+                </div>
+                
+                <div class="game-info">
+                    <h3>게임 규칙</h3>
+                    <ul>
+                        <li>두 개의 주사위를 굴려서 점수를 얻습니다</li>
+                        <li>더블이 나오면 보너스 점수를 획득합니다</li>
+                        <li>7이 나오면 특별 보너스가 있습니다</li>
+                        <li>게임을 즐기며 최고 점수에 도전해보세요!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('rollBtn').addEventListener('click', function() {
+            const dice1 = Math.floor(Math.random() * 6) + 1;
+            const dice2 = Math.floor(Math.random() * 6) + 1;
+            const total = dice1 + dice2;
+            
+            const diceSymbols = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            
+            document.getElementById('dice1').textContent = diceSymbols[dice1 - 1];
+            document.getElementById('dice2').textContent = diceSymbols[dice2 - 1];
+            
+            let result = `결과: ${dice1} + ${dice2} = ${total}`;
+            
+            if (dice1 === dice2) {
+                result += " - 더블! 보너스 점수!";
+            } else if (total === 7) {
+                result += " - 럭키 세븐!";
+            }
+            
+            document.getElementById('gameResult').textContent = result;
+        });
+    </script>
+</body>
+</html>
